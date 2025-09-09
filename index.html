@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch Lernen - 德语学习平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1><i class="fas fa-graduation-cap"></i> Deutsch Lernen</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-i18n="nav.home">首页</a></li>
+                <li><a href="#levels" class="nav-link" data-i18n="nav.levels">级别选择</a></li>
+                <li><a href="#reading" class="nav-link" data-i18n="nav.reading">阅读</a></li>
+                <li><a href="#listening" class="nav-link" data-i18n="nav.listening">听力</a></li>
+                <li><a href="#workplace" class="nav-link" data-i18n="nav.workplace">职场德语</a></li>
+                <li><a href="#community" class="nav-link" data-i18n="nav.community">共创学习</a></li>
+                <li><a href="#about" class="nav-link" data-i18n="nav.about">关于</a></li>
+                <li><a href="#" class="nav-link" onclick="showLogin()" data-i18n="nav.login">登录</a></li>
+                <li id="adminLink" style="display: none;"><a href="#" class="nav-link" onclick="showAdminPanel()" data-i18n="nav.admin">管理</a></li>
+            </ul>
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="zh">中</button>
+                <button class="lang-btn" data-lang="de">DE</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2 data-i18n="hero.title">掌握德语，开启欧洲之门</h2>
+                <p data-i18n="hero.subtitle">从B1到C2，系统化学习德语阅读与听力技能</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('levels')" data-i18n="hero.start">开始学习</button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('about')" data-i18n="hero.learn_more">了解更多</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="300" fill="#f8fafc"/>
+                    <circle cx="200" cy="150" r="80" fill="#3b82f6" opacity="0.1"/>
+                    <rect x="160" y="110" width="80" height="80" rx="8" fill="#3b82f6"/>
+                    <text x="200" y="160" text-anchor="middle" fill="white" font-size="24" font-weight="bold">DE</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Level Selection Section -->
+        <section id="levels" class="levels-section">
+            <div class="container">
+                <h2 data-i18n="levels.title">选择您的德语水平</h2>
+                <p class="section-subtitle" data-i18n="levels.subtitle">根据欧洲共同语言参考标准(CEFR)选择适合的学习级别</p>
+                <div class="levels-grid">
+                    <div class="level-card" data-level="B1">
+                        <div class="level-header">
+                            <h3 data-i18n="levels.b1.title">B1 中级</h3>
+                            <span class="level-badge" data-i18n="levels.b1.badge">Intermediate</span>
+                        </div>
+                        <div class="level-content">
+                            <p data-i18n="levels.b1.description">能够理解工作、学校、娱乐等熟悉话题的要点</p>
+                            <ul>
+                                <li data-i18n="levels.b1.skill1">日常对话理解</li>
+                                <li data-i18n="levels.b1.skill2">简单新闻阅读</li>
+                                <li data-i18n="levels.b1.skill3">基础播客收听</li>
+                            </ul>
+                            <button class="btn btn-outline" onclick="selectLevel('B1')" data-i18n="levels.b1.select">选择B1</button>
+                        </div>
+                    </div>
+
+                    <div class="level-card" data-level="B2">
+                        <div class="level-header">
+                            <h3 data-i18n="levels.b2.title">B2 中高级</h3>
+                            <span class="level-badge" data-i18n="levels.b2.badge">Upper-Intermediate</span>
+                        </div>
+                        <div class="level-content">
+                            <p data-i18n="levels.b2.description">能够理解复杂文本的主要内容，包括专业讨论</p>
+                            <ul>
+                                <li data-i18n="levels.b2.skill1">新闻文章理解</li>
+                                <li data-i18n="levels.b2.skill2">专业播客</li>
+                                <li data-i18n="levels.b2.skill3">文学作品阅读</li>
+                            </ul>
+                            <button class="btn btn-outline" onclick="selectLevel('B2')" data-i18n="levels.b2.select">选择B2</button>
+                        </div>
+                    </div>
+
+                    <div class="level-card" data-level="C1">
+                        <div class="level-header">
+                            <h3 data-i18n="levels.c1.title">C1 高级</h3>
+                            <span class="level-badge" data-i18n="levels.c1.badge">Advanced</span>
+                        </div>
+                        <div class="level-content">
+                            <p data-i18n="levels.c1.description">能够理解广泛的长篇复杂文本，识别隐含意义</p>
+                            <ul>
+                                <li data-i18n="levels.c1.skill1">学术文章</li>
+                                <li data-i18n="levels.c1.skill2">专业视频</li>
+                                <li data-i18n="levels.c1.skill3">复杂播客讨论</li>
+                            </ul>
+                            <button class="btn btn-outline" onclick="selectLevel('C1')" data-i18n="levels.c1.select">选择C1</button>
+                        </div>
+                    </div>
+
+                    <div class="level-card" data-level="C2">
+                        <div class="level-header">
+                            <h3 data-i18n="levels.c2.title">C2 精通</h3>
+                            <span class="level-badge" data-i18n="levels.c2.badge">Proficient</span>
+                        </div>
+                        <div class="level-content">
+                            <p data-i18n="levels.c2.description">能够轻松理解几乎所有听到或读到的内容</p>
+                            <ul>
+                                <li data-i18n="levels.c2.skill1">文学批评</li>
+                                <li data-i18n="levels.c2.skill2">学术讲座</li>
+                                <li data-i18n="levels.c2.skill3">专业辩论</li>
+                            </ul>
+                            <button class="btn btn-outline" onclick="selectLevel('C2')" data-i18n="levels.c2.select">选择C2</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reading Section -->
+        <section id="reading" class="reading-section">
+            <div class="container">
+                <h2 data-i18n="reading.title">阅读练习</h2>
+                <p class="section-subtitle" data-i18n="reading.subtitle">通过新闻、杂志等真实材料提升德语阅读能力</p>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <h3 data-i18n="reading.news.title">德语新闻</h3>
+                        <p data-i18n="reading.news.description">来自德国主流媒体的最新新闻，涵盖政治、经济、文化等各个领域</p>
+                        <div class="card-tags">
+                            <span class="tag" data-i18n="reading.news.tag1">时事</span>
+                            <span class="tag" data-i18n="reading.news.tag2">政治</span>
+                            <span class="tag" data-i18n="reading.news.tag3">经济</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openReadingContent('news')" data-i18n="reading.news.button">开始阅读</button>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3 data-i18n="reading.perfekt.title">Perfekt杂志</h3>
+                        <p data-i18n="reading.perfekt.description">专为德语学习者设计的杂志内容，难度适中，话题丰富</p>
+                        <div class="card-tags">
+                            <span class="tag" data-i18n="reading.perfekt.tag1">文化</span>
+                            <span class="tag" data-i18n="reading.perfekt.tag2">生活</span>
+                            <span class="tag" data-i18n="reading.perfekt.tag3">学习</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openReadingContent('perfekt')" data-i18n="reading.perfekt.button">开始阅读</button>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-icon">
+                            <i class="fas fa-scroll"></i>
+                        </div>
+                        <h3 data-i18n="reading.literature.title">文学作品</h3>
+                        <p data-i18n="reading.literature.description">精选德语文学作品片段，提升语言感知和文化理解</p>
+                        <div class="card-tags">
+                            <span class="tag" data-i18n="reading.literature.tag1">文学</span>
+                            <span class="tag" data-i18n="reading.literature.tag2">经典</span>
+                            <span class="tag" data-i18n="reading.literature.tag3">文化</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openReadingContent('literature')" data-i18n="reading.literature.button">开始阅读</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Listening Section -->
+        <section id="listening" class="listening-section">
+            <div class="container">
+                <h2 data-i18n="listening.title">听力练习</h2>
+                <p class="section-subtitle" data-i18n="listening.subtitle">通过播客、视频等多媒体内容提升德语听力水平</p>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-icon">
+                            <i class="fas fa-podcast"></i>
+                        </div>
+                        <h3 data-i18n="listening.podcast.title">德语播客</h3>
+                        <p data-i18n="listening.podcast.description">精选德语播客节目，涵盖新闻、文化、科技等多个主题</p>
+                        <div class="card-tags">
+                            <span class="tag" data-i18n="listening.podcast.tag1">新闻</span>
+                            <span class="tag" data-i18n="listening.podcast.tag2">文化</span>
+                            <span class="tag" data-i18n="listening.podcast.tag3">科技</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openListeningContent('podcast')" data-i18n="listening.podcast.button">开始收听</button>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 data-i18n="listening.video.title">德语视频</h3>
+                        <p data-i18n="listening.video.description">来自YouTube、ARD等平台的优质德语视频内容</p>
+                        <div class="card-tags">
+                            <span class="tag" data-i18n="listening.video.tag1">纪录片</span>
+                            <span class="tag" data-i18n="listening.video.tag2">新闻</span>
+                            <span class="tag" data-i18n="listening.video.tag3">教育</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openListeningContent('video')" data-i18n="listening.video.button">开始观看</button>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h3 data-i18n="listening.radio.title">广播节目</h3>
+                        <p data-i18n="listening.radio.description">德国广播电台的精选节目，提供纯正的德语听力材料</p>
+                        <div class="card-tags">
+                            <span class="tag" data-i18n="listening.radio.tag1">广播</span>
+                            <span class="tag" data-i18n="listening.radio.tag2">访谈</span>
+                            <span class="tag" data-i18n="listening.radio.tag3">音乐</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openListeningContent('radio')" data-i18n="listening.radio.button">开始收听</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 职场德语部分 -->
+        <section id="workplace" class="workplace-section">
+            <div class="container">
+                <h2 data-i18n="workplace.title">职场德语</h2>
+                <p class="section-subtitle" data-i18n="workplace.subtitle">专业的商务德语学习内容，助您在职场中游刃有余</p>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3 data-i18n="workplace.business.title">商务沟通</h3>
+                        <p data-i18n="workplace.business.description">学习商务会议、邮件写作、电话沟通等职场必备技能</p>
+                        <div class="card-tags">
+                            <span class="tag" data-i18n="workplace.business.tag1">会议</span>
+                            <span class="tag" data-i18n="workplace.business.tag2">邮件</span>
+                            <span class="tag" data-i18n="workplace.business.tag3">电话</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openWorkplaceContent('business')" data-i18n="workplace.business.button">开始学习</button>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3 data-i18n="workplace.negotiation.title">商务谈判</h3>
+                        <p data-i18n="workplace.negotiation.description">掌握谈判技巧、合同条款、价格讨论等高级商务德语</p>
+                        <div class="card-tags">
+                            <span class="tag" data-i18n="workplace.negotiation.tag1">谈判</span>
+                            <span class="tag" data-i18n="workplace.negotiation.tag2">合同</span>
+                            <span class="tag" data-i18n="workplace.negotiation.tag3">价格</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openWorkplaceContent('negotiation')" data-i18n="workplace.negotiation.button">开始学习</button>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 data-i18n="workplace.presentation.title">商务演示</h3>
+                        <p data-i18n="workplace.presentation.description">学习如何进行专业的德语演示和报告</p>
+                        <div class="card-tags">
+                            <span class="tag" data-i18n="workplace.presentation.tag1">演示</span>
+                            <span class="tag" data-i18n="workplace.presentation.tag2">报告</span>
+                            <span class="tag" data-i18n="workplace.presentation.tag3">数据</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="openWorkplaceContent('presentation')" data-i18n="workplace.presentation.button">开始学习</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 共创学习部分 -->
+        <section id="community" class="community-section">
+            <div class="container">
+                <h2 data-i18n="community.title">共创学习</h2>
+                <p class="section-subtitle" data-i18n="community.subtitle">与其他学习者一起分享和创建德语学习资源</p>
+                <div class="community-grid">
+                    <div class="community-card">
+                        <div class="card-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3 data-i18n="community.submit.title">提交内容</h3>
+                        <p data-i18n="community.submit.description">分享您发现的优质德语学习材料</p>
+                        <button class="btn btn-primary" onclick="showSubmitForm()" data-i18n="community.submit.button">提交内容</button>
+                    </div>
+                    <div class="community-card">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 data-i18n="community.shared.title">共享资源</h3>
+                        <p data-i18n="community.shared.description">浏览其他用户分享的学习资源</p>
+                        <button class="btn btn-primary" onclick="showSharedContent()" data-i18n="community.shared.button">浏览资源</button>
+                    </div>
+                    <div class="community-card">
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 data-i18n="community.featured.title">精选内容</h3>
+                        <p data-i18n="community.featured.description">查看经过审核的优质学习内容</p>
+                        <button class="btn btn-primary" onclick="showFeaturedContent()" data-i18n="community.featured.button">查看精选</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2 data-i18n="about.title">关于我们</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p data-i18n="about.description1">Deutsch Lernen是一个专注于德语阅读和听力技能提升的在线学习平台。我们根据欧洲共同语言参考标准(CEFR)，为B1到C2级别的学习者提供系统化的学习内容。</p>
+                        <p data-i18n="about.description2">我们的内容来源于德国主流媒体、专业杂志和优质播客，确保学习者接触到最地道、最实用的德语材料。</p>
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-i18n="about.feature1">分级学习内容</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-i18n="about.feature2">真实语言材料</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-i18n="about.feature3">多媒体学习</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footer.copyright">&copy; 2024 Deutsch Lernen. 专注德语学习，助您成功。</p>
+        </div>
+    </footer>
+
+    <!-- Content Modal -->
+    <div id="contentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title" data-i18n="modal.title">内容标题</h2>
+            <div id="modal-content">
+                <p data-i18n="modal.content">这里将显示选中的学习内容...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()">&times;</span>
+            <h2 data-i18n="login.title">用户登录</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginIdentifier" data-i18n="login.identifier">邮箱或用户名:</label>
+                    <input type="text" id="loginIdentifier" name="identifier" placeholder="请输入邮箱或用户名" data-i18n-placeholder="login.identifierPlaceholder" required>
+                </div>
+                <div class="form-group">
+                    <label for="password" data-i18n="login.password">密码:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" data-i18n="login.submit">登录</button>
+                    <button type="button" class="btn btn-secondary" onclick="showRegister()" data-i18n="login.register">注册</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegister()">&times;</span>
+            <h2 data-i18n="register.title">用户注册</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regEmail" data-i18n="register.email">邮箱:</label>
+                    <input type="email" id="regEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="regUsername" data-i18n="register.username">用户名:</label>
+                    <input type="text" id="regUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword" data-i18n="register.password">密码:</label>
+                    <input type="password" id="regPassword" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword" data-i18n="register.confirm">确认密码:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" data-i18n="register.submit">注册</button>
+                    <button type="button" class="btn btn-secondary" onclick="showLogin()" data-i18n="register.login">返回登录</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 内容提交模态框 -->
+    <div id="submitModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSubmitForm()">&times;</span>
+            <h2 data-i18n="submit.title">提交学习内容</h2>
+            <form id="submitForm">
+                <div class="form-group">
+                    <label for="contentTitle" data-i18n="submit.contentTitle">内容标题:</label>
+                    <input type="text" id="contentTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="contentType" data-i18n="submit.contentType">内容类型:</label>
+                    <select id="contentType" name="type" required>
+                        <option value="" data-i18n="submit.selectType">请选择类型</option>
+                        <option value="reading" data-i18n="submit.reading">阅读材料</option>
+                        <option value="listening" data-i18n="submit.listening">听力材料</option>
+                        <option value="workplace" data-i18n="submit.workplace">职场德语</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="contentLevel" data-i18n="submit.level">难度级别:</label>
+                    <select id="contentLevel" name="level" required>
+                        <option value="" data-i18n="submit.selectLevel">请选择级别</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1">B1</option>
+                        <option value="B2">B2</option>
+                        <option value="C1">C1</option>
+                        <option value="C2">C2</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="contentUrl" data-i18n="submit.url">内容链接:</label>
+                    <input type="url" id="contentUrl" name="url" required>
+                </div>
+                <div class="form-group">
+                    <label for="contentDescription" data-i18n="submit.description">内容描述:</label>
+                    <textarea id="contentDescription" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" data-i18n="submit.submit">提交审核</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeSubmitForm()" data-i18n="submit.cancel">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 管理员审核面板 -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content admin-panel">
+            <span class="close" onclick="closeAdminPanel()">&times;</span>
+            <h2 data-i18n="admin.title">内容审核管理</h2>
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showPendingContent()" data-i18n="admin.pending">待审核</button>
+                <button class="tab-btn" onclick="showApprovedContent()" data-i18n="admin.approved">已通过</button>
+                <button class="tab-btn" onclick="showRejectedContent()" data-i18n="admin.rejected">已拒绝</button>
+            </div>
+            <div id="adminContent" class="admin-content">
+                <div id="pendingContent" class="content-list">
+                    <div class="content-item">
+                        <div class="item-header">
+                            <h4>德语商务会议技巧</h4>
+                            <span class="item-type">职场德语</span>
+                            <span class="item-level">B2</span>
+                        </div>
+                        <div class="item-details">
+                            <p><strong>提交者:</strong> 用户123</p>
+                            <p><strong>链接:</strong> <a href="#" target="_blank">https://example.com/business-meeting</a></p>
+                            <p><strong>描述:</strong> 这是一个关于德语商务会议的实用指南，包含常用词汇和表达方式。</p>
+                            <p><strong>提交时间:</strong> 2024-01-15 10:30</p>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-success" onclick="approveContent(1)" data-i18n="admin.approve">通过</button>
+                            <button class="btn btn-danger" onclick="rejectContent(1)" data-i18n="admin.reject">拒绝</button>
+                        </div>
+                    </div>
+                    <div class="content-item">
+                        <div class="item-header">
+                            <h4>德语新闻阅读练习</h4>
+                            <span class="item-type">阅读材料</span>
+                            <span class="item-level">C1</span>
+                        </div>
+                        <div class="item-details">
+                            <p><strong>提交者:</strong> 学习者456</p>
+                            <p><strong>链接:</strong> <a href="#" target="_blank">https://example.com/news-reading</a></p>
+                            <p><strong>描述:</strong> 最新的德语新闻文章，适合C1级别学习者提高阅读理解能力。</p>
+                            <p><strong>提交时间:</strong> 2024-01-14 15:45</p>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-success" onclick="approveContent(2)" data-i18n="admin.approve">通过</button>
+                            <button class="btn btn-danger" onclick="rejectContent(2)" data-i18n="admin.reject">拒绝</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="approvedContent" class="content-list" style="display: none;">
+                    <p data-i18n="admin.noApproved">暂无已通过的内容</p>
+                </div>
+                <div id="rejectedContent" class="content-list" style="display: none;">
+                    <p data-i18n="admin.noRejected">暂无已拒绝的内容</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 用户个人中心 -->
+    <div id="userDashboard" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDashboard()">&times;</span>
+            <h2 data-i18n="dashboard.title">个人中心</h2>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" onclick="showProfile()" data-i18n="dashboard.profile">个人信息</button>
+                <button class="tab-btn" onclick="showMySubmissions()" data-i18n="dashboard.submissions">我的提交</button>
+                <button class="tab-btn" onclick="showLearningProgress()" data-i18n="dashboard.progress">学习进度</button>
+            </div>
+            
+            <div id="profileSection" class="dashboard-section">
+                <div class="profile-info">
+                    <div class="profile-item">
+                        <label data-i18n="dashboard.username">用户名:</label>
+                        <span id="profileUsername">用户名</span>
+                    </div>
+                    <div class="profile-item">
+                        <label data-i18n="dashboard.joinDate">注册时间:</label>
+                        <span id="profileJoinDate">2024-01-15</span>
+                    </div>
+                    <div class="profile-item">
+                        <label data-i18n="dashboard.level">当前级别:</label>
+                        <span id="profileLevel">B2</span>
+                    </div>
+                    <div class="profile-item">
+                        <label data-i18n="dashboard.contributions">贡献内容:</label>
+                        <span id="profileContributions">3</span>
+                    </div>
+                </div>
+                <div class="points-section">
+                    <h3 data-i18n="dashboard.pointsSystem">积分系统</h3>
+                    <div class="points-display">
+                        <div class="points-card">
+                            <div class="points-value" id="userPoints">0</div>
+                            <div class="points-label" data-i18n="dashboard.totalPoints">总积分</div>
+                        </div>
+                        <div class="level-card">
+                            <div class="level-value" id="userLevel">1</div>
+                            <div class="level-label" data-i18n="dashboard.currentLevel">当前等级</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="levelProgress" style="width: 0%"></div>
+                    </div>
+                    <div class="next-level-info">
+                        <span data-i18n="dashboard.nextLevel">距离下一等级还需:</span>
+                        <span id="pointsToNext">100</span>
+                        <span data-i18n="dashboard.points">积分</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="submissionsSection" class="dashboard-section" style="display: none;">
+                <div class="submissions-list">
+                    <div class="submission-item">
+                        <h4>德语商务谈判技巧</h4>
+                        <div class="submission-meta">
+                            <span class="status pending" data-i18n="dashboard.statusPending">待审核</span>
+                            <span class="date">2024-01-20</span>
+                        </div>
+                        <p>提交的职场德语学习材料，包含商务谈判的实用技巧和常用表达...</p>
+                    </div>
+                    <div class="submission-item">
+                        <h4>德国文化礼仪指南</h4>
+                        <div class="submission-meta">
+                            <span class="status approved" data-i18n="dashboard.statusApproved">已通过</span>
+                            <span class="date">2024-01-18</span>
+                        </div>
+                        <p>关于德国商务和社交礼仪的详细介绍，适合初学者了解德国文化...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="progressSection" class="dashboard-section" style="display: none;">
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">25</div>
+                        <div class="stat-label" data-i18n="dashboard.articlesRead">已读文章</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label" data-i18n="dashboard.hoursListened">听力时长(小时)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label" data-i18n="dashboard.daysStreak">连续学习(天)</div>
+                    </div>
+                </div>
+                <div class="progress-chart">
+                    <h4 data-i18n="dashboard.weeklyProgress">本周学习进度</h4>
+                    <div class="chart-placeholder">
+                        <div class="chart-bar" style="height: 60%;"></div>
+                        <div class="chart-bar" style="height: 80%;"></div>
+                        <div class="chart-bar" style="height: 45%;"></div>
+                        <div class="chart-bar" style="height: 90%;"></div>
+                        <div class="chart-bar" style="height: 70%;"></div>
+                        <div class="chart-bar" style="height: 55%;"></div>
+                        <div class="chart-bar" style="height: 85%;"></div>
+                    </div>
+                    <div class="chart-labels">
+                        <span>周一</span>
+                        <span>周二</span>
+                        <span>周三</span>
+                        <span>周四</span>
+                        <span>周五</span>
+                        <span>周六</span>
+                        <span>周日</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 访问量统计 -->
+    <div id="visitCounter" class="visit-counter">
+        <div class="counter-content">
+            <i class="fas fa-eye"></i>
+            <span data-i18n="counter.visits">访问量:</span>
+            <span id="visitCount">0</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
