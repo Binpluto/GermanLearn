@@ -144,7 +144,7 @@ const i18nData = {
             workplace: '职场德语',
             community: '共创学习',
             about: '关于我们',
-            login: '登录',
+            login: '登录/注册',
             admin: '管理'
         },
         hero: {
@@ -390,7 +390,7 @@ const i18nData = {
             workplace: 'Business German',
             community: 'Community',
             about: 'About',
-            login: 'Login',
+            login: 'Login/Register',
             admin: 'Admin'
         },
         hero: {
@@ -636,7 +636,7 @@ const i18nData = {
             workplace: 'Geschäftsdeutsch',
             community: 'Gemeinschaft',
             about: 'Über uns',
-            login: 'Anmelden',
+            login: 'Anmelden/Registrieren',
             admin: 'Verwaltung'
         },
         hero: {
